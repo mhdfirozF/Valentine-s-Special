@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+body {margin:0;font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#fff0f5,#ffe4e1);text-align:center;overflow-x:hidden;}
+.container{max-width:700px;margin:auto;padding:40px 20px;}
+h1,h2{font-family:'Playfair Display',serif;}
+button{padding:12px 28px;background:#d6336c;border:none;color:white;border-radius:30px;font-size:16px;cursor:pointer;margin-top:20px;transition:0.3s;}
+button:hover{background:#b02558;}
+.question{margin-top:25px;text-align:left;}
+.hidden{display:none;}
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:white;padding:30px;border-radius:20px;box-shadow:0 0 30px rgba(0,0,0,0.2);text-align:center;transition:0.5s;z-index:1000;}
+.popup.show{transform:translate(-50%,-50%) scale(1);}
+.popup img{width:100%;max-width:300px;border-radius:15px;margin-top:20px;}
+.overlay{position:fixed;width:100%;height:100%;background:rgba(0,0,0,0.4);top:0;left:0;display:none;}
+.overlay.show{display:block;}
+.heart{position:fixed;color:#ff4d6d;animation:float 6s linear infinite;}
+@keyframes float{from{transform:translateY(100vh);opacity:1;}to{transform:translateY(-10vh);opacity:0;}}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="welcome">
+<h1>Hey My Love ❤️</h1>
+<p>I made something special just for you...</p>
+<button onclick="startQuiz()">Start 💖</button>
+</div>
+
+<div class="container hidden" id="quiz">
+<h2>Our Love Quiz 💕</h2>
+
+<div class="question" id="question1">
+  <h2>1. What date is special for us? 💖</h2>
+  <label><input type="radio" name="q1" value="A"> A. 11/07/2024</label><br>
+  <label><input type="radio" name="q1" value="B"> B. 15/07/2024</label><br>
+  <label><input type="radio" name="q1" value="C"> C. 05/10/2024</label><br>
+  <label><input type="radio" name="q1" value="D"> D. 16/11/2025</label>
+</div>
+
+<div class="question">
+<p>2. How long has our relationship been?</p>
+<label><input type="radio" name="q2"> 1 year</label><br>
+<label><input type="radio" name="q2"> 2 years</label><br>
+<label><input type="radio" name="q2"> 1.5 years</label>
+</div>
+
+<div class="question">
+<p>3. I am really sorry that I hurt you many times until today. I am also really sorry that I can't be with you this Valentine's Day. Will you ever forgive me? 🥺</p>
+<label><input type="radio" name="q3"> Yes</label><br>
+<label><input type="radio" name="q3"> No</label>
+</div>
+
+<div class="question">
+<p>4. I won't ever Hurt you yaar....I am really sorryyyy 😭. Do you still love me?</p>
+<label><input type="radio" name="q4"> Yes</label><br>
+<label><input type="radio" name="q4"> No</label>
+</div>
+
+<button onclick="showPopup()">Finish ❤️</button>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="popup" id="popup">
+<h2>Will You Be My Valentine Forever? 💍❤️</h2>
+<p>No matter what your answers were, I choose you. Always.</p>
+<img src="us.jpg" alt="Our Photo">
+</div>
+
+<script>
+function startQuiz(){document.getElementById("welcome").classList.add("hidden");document.getElementById("quiz").classList.remove("hidden");}
+function showPopup(){document.getElementById("overlay").classList.add("show");document.getElementById("popup").classList.add("show");createHearts();}
+function createHearts(){setInterval(()=>{const heart=document.createElement("div");heart.classList.add("heart");heart.style.left=Math.random()*100+"vw";heart.innerHTML="❤️";heart.style.fontSize=(Math.random()*20+15)+"px";document.body.appendChild(heart);setTimeout(()=>heart.remove(),6000);},400);}
+</script>
+
+</body>
+</html>
